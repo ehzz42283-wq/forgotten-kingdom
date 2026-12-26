@@ -159,3 +159,26 @@ html,body{width:100%;height:100%;overflow:hidden;background:#17140f}
 .home-board .cell img{max-width:90%;max-height:90%;object-fit:contain}
 .build-version{font:11px/1.2 Arial,sans-serif;color:#ffe9b9;align-self:center;white-space:nowrap}
 @media(max-width:780px){.home-generators .generator{grid-template-columns:24px minmax(0,1fr);padding:4px;gap:2px 3px}.home-generators .generator span{width:24px;height:24px}.home-generators .generator b{font-size:11px}.home-generators .generator small{font-size:10px}.home-board{max-height:340px}.home-board .cell{min-height:29px;max-height:48px}.build-version{font-size:9px}}
+
+/* 1.0.3: village-first composition */
+#screen-kingdom.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,27%);grid-template-rows:auto minmax(230px,1fr) auto;gap:12px;padding:12px 16px;align-items:start;overflow:auto}
+.dashboard-bg{background-image:url('assets/main-village.webp');background-position:center;background-size:cover}
+.dashboard-rail{display:none!important}
+.map-title{grid-column:1;grid-row:1;justify-self:center;z-index:5}
+.hero-art{position:absolute;left:1%;bottom:4%;width:clamp(110px,17%,230px);height:57%;z-index:1;opacity:1;pointer-events:none}
+.hero-art img{width:100%;height:100%;object-fit:contain;object-position:bottom center;mask-image:none;transform:none}
+.village-view{position:relative;grid-column:1;grid-row:2;align-self:stretch;min-height:230px;isolation:isolate;margin:0 0 0 17%;z-index:3}
+.village-building{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;min-width:0;filter:drop-shadow(0 5px 5px #1e160b88)}
+.village-building img{width:100%;height:auto;max-height:clamp(80px,16vh,160px);object-fit:contain}
+.village-building span{background:#392818ed;color:#ffe9b9;border:1px solid #d5ab61;border-radius:8px;font:600 12px/1.25 Arial,sans-serif;padding:4px 7px;text-align:center;max-width:100%}
+.village-building.object-hut{left:32%;top:48%;width:24%}.village-building.object-bridge{left:70%;top:84%;width:23%}.village-building.object-well{left:48%;top:77%;width:14%}.village-building.object-workshop{left:12%;top:36%;width:18%}.village-building.object-market{left:76%;top:38%;width:19%}.village-building.object-townhall{left:52%;top:18%;width:24%}.village-building.object-garden{left:29%;top:86%;width:13%}.village-building.object-warehouse{left:13%;top:72%;width:16%}.village-building.object-tradepost{left:94%;top:65%;width:15%}.village-building.object-palace{left:88%;top:14%;width:20%}
+.story-chapter{grid-column:2;grid-row:1;position:relative;z-index:5;width:100%;padding:12px;background:linear-gradient(145deg,#fff1d2,#e3c18a);color:#392315;border-radius:17px}
+.chapter-heading{display:flex;align-items:center;gap:9px}.chapter-heading img{width:52px;height:60px;object-fit:cover;border:2px solid #ba8a46;border-radius:12px}.chapter-heading div{display:flex;flex-direction:column;gap:4px}.chapter-heading small{font-size:12px;color:#79532b}.chapter-heading b{font-size:17px}.story-chapter p{font:14px/1.4 Arial,sans-serif;margin:8px 0}.story-chapter>small{font:600 12px/1.4 Arial,sans-serif;color:#6b4828}
+.home-quest-panel{grid-column:2;grid-row:2;align-self:start;max-height:100%;overflow:auto}
+.home-quest-row{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:9px 3px}.home-order-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.home-order-top b{font:700 14px/1.3 Arial,sans-serif}.home-order-top>span{font-size:11px;white-space:nowrap}.home-order-items{display:flex;flex-wrap:wrap;gap:4px}.home-order-items span{display:flex;align-items:center;gap:4px;font:12px/1.3 Arial,sans-serif}.home-order-items img{width:28px;height:28px;object-fit:contain}.home-deliver{min-height:36px;font-size:14px;width:100%}
+.home-reward-panel{grid-column:2;grid-row:3;align-self:end;position:relative;inset:auto;width:100%;display:block;background:#392818ed;border:2px solid #d5ab61;border-radius:12px;color:#ffe9b9;padding:8px}.home-reward-panel summary,.home-merge-panel summary{cursor:pointer;font:700 15px/1.3 Arial,sans-serif;padding:5px;list-style-position:inside}.reward-content{display:grid;gap:5px;margin-top:8px}
+.home-merge-panel{grid-column:1;grid-row:3;align-self:end;justify-self:center;max-width:660px;width:100%;z-index:6;padding:8px 12px}.home-merge-panel:not([open]){max-width:420px}.home-merge-panel summary span{float:right;color:#f8d999}.home-merge-panel[open]{max-height:65dvh;overflow:auto}.home-board{max-height:220px}
+.home-play-button{display:none}
+.bottom-nav{z-index:30;flex:0 0 auto;min-height:0;max-height:none;overflow:visible}
+.game-stage{flex:1 1 0;min-height:0}
+@media(max-width:780px){#screen-kingdom.active{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px}.map-title{order:0;align-self:center}.village-view{order:1;flex:none;height:310px;min-height:310px;margin:0;align-self:stretch}.hero-art{display:none}.story-chapter{order:2;flex:none}.home-quest-panel{order:3;flex:none;max-height:none}.home-merge-panel{order:4;flex:none;max-width:none!important}.home-reward-panel{order:5;flex:none}.village-building span{font-size:10px}.village-building img{max-height:95px}.home-merge-panel[open]{max-height:none}.home-board{max-height:260px}}
