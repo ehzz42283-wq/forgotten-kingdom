@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24180f">
+  <title>Забытое королевство</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-shell">
+  <header class="topbar">
+    <div class="profile-plaque">
+      <span class="hud-portrait"><img src="assets/guardian-avatar.png" alt="Хранительница" class="avatar"><i class="cape forest" aria-hidden="true"></i></span>
+      <div class="profile-info"><strong id="profileName">Хранитель</strong><button id="profileBtn" class="profile-edit">Мой профиль</button><span>Уровень <b id="level">1</b></span><div class="xp-track"><i id="xpFill"></i></div><small><b id="xp">0</b> / 100 опыта</small></div>
+    </div>
+    <div class="resource-row">
+      <div class="resource-chip energy-chip"><span class="resource-icon">⚡</span><div><b id="energy">100/100</b><small id="topEnergyTimer">Энергия полная</small></div><button class="plus" data-resource="energy" title="Энергия">+</button></div>
+      <div class="resource-chip"><span class="resource-icon coin-icon">✦</span><div><b id="coins">100</b><small>Монеты</small></div><button class="plus" data-resource="coins" title="Монеты">+</button></div>
+      <div class="resource-chip"><span class="resource-icon">★</span><div><b id="starsValue">0</b><small>Звёзды</small></div></div><div class="resource-chip"><span class="resource-icon gem-icon">◆</span><div><b id="gems">30</b><small>Кристаллы</small></div><button class="plus" data-resource="gems" title="Кристаллы">+</button></div>
+    </div>
+    <div class="top-actions"><button class="round-action" id="fullBtn" title="На весь экран" aria-label="На весь экран">⛶</button><button class="round-action" id="helpBtn" title="Обучение" aria-label="Обучение">?</button><button class="round-action" id="friendsBtn" title="Друзья">♟</button><button class="round-action" id="mailBtn" title="Почта">✉</button><button class="round-action" id="settingsBtn" title="Настройки">⚙</button></div>
+  </header>
+
+  <main class="game-stage">
+    <section class="screen active" id="screen-kingdom">
+      <div class="dashboard-bg" aria-hidden="true"></div>
+      <div class="dashboard-vignette" aria-hidden="true"></div>
+      <div class="map-title"><span>❧</span> Зелёная долина <span>❧</span></div>
+      <div class="hero-art" aria-hidden="true"><img src="assets/hero-portrait.png" alt=""></div>
+      <aside class="left-rail dashboard-rail">
+        <button class="rail-button profile-rail" id="leftProfile"><span>👤</span><b>Профиль</b></button>
+        <button class="rail-button" data-screen="orders"><span>📜</span><b>Задания</b><i id="ordersDot" class="rail-alert">!</i></button>
+        <button class="rail-button" data-info="События долины появятся в сезонных обновлениях."><span>🎁</span><b>События</b></button>
+        <button class="rail-button" data-info="Сезонные награды будут доступны после подключения онлайн-сервера."><span>👑</span><b>Сезон</b><small>Скоро</small></button>
+        <button class="rail-button" data-screen="orders"><span>🏆</span><b>Достижения</b></button>
+        <button class="rail-button" data-screen="kingdom"><span>🗺️</span><b>Карта</b></button>
+      </aside>
+
+      <section class="home-quest-panel ornate-panel">
+        <div class="panel-ribbon"><span>✦</span> Задания поселения <span>✦</span></div>
+        <div id="homeQuestList" class="home-quest-list"></div>
+        <button class="green-button home-all-quests" id="homeAllOrders">Все задания</button>
+      </section>
+      <section class="home-reward-panel">
+        <button class="reward-ad-button" data-ad="energy"><span class="reward-icon">⚡</span><span><b>+25 энергии</b><small>Смотреть рекламу</small></span><i>▶</i></button>
+        <button class="reward-ad-button" data-ad="coins"><span class="reward-icon">🪙</span><span><b>+150 монет</b><small>Смотреть рекламу</small></span><i>▶</i></button>
+        <button class="reward-ad-button" data-ad="merge"><span class="reward-icon">∞</span><span><b>Автообъединение</b><small>На 5 минут</small></span><i>▶</i></button>
+        <button class="reward-ad-button" data-ad="sort"><span class="reward-icon">▦</span><span><b>Автораспределение</b><small>На 5 минут</small></span><i>▶</i></button>
+      </section>
+
+      <section class="home-merge-panel ornate-panel">
+        <div class="home-board-toolbar">
+          <div class="storage-pill">Склад: <b id="homeOccupied">0</b> / 100 <span>＋</span></div>
+          <button class="home-boost" data-ad="merge">Автообъединение <small>▶</small></button>
+          <button class="home-boost" data-ad="sort">Автораспределение <small>▶</small></button>
+          <button class="home-info" id="homeInfo" title="Объединяй два одинаковых предмета">i</button>
+        </div>
+        <div class="home-board-frame"><div class="board home-board" id="homeBoard" data-limit="18" aria-label="Поле объединения на главном экране"></div></div>
+      </section>
+
+      <button class="home-play-button" id="homePlay"><span class="play-triangle">▶</span><b>Играть</b></button>
+    </section>
+
+    <section class="screen" id="screen-workshop">
+      <div class="workshop-backdrop"></div>
+      <div class="screen-heading ornate-panel"><span class="heading-emblem">⚒</span><div><small>СОЗДАВАЙ РЕСУРСЫ</small><h1>Мастерская хранителя</h1></div><span class="board-count"><b id="occupied">0</b> / 49</span></div>
+      <div class="generator-bar">
+        <button class="generator wood-gen" data-generator="wood"><span><img src="assets/wood-3.png" alt=""></span><b>Лесопилка</b><small>−1 энергия</small></button>
+        <button class="generator stone-gen" data-generator="stone"><span><img src="assets/stone-3.png" alt=""></span><b>Каменоломня</b><small>−1 энергия</small></button>
+        <button class="generator flower-gen" data-generator="flower"><span><img src="assets/flower-4.png" alt=""></span><b>Оранжерея</b><small>−1 энергия</small></button>
+      </div>
+      <div class="boost-bar ornate-panel"><div class="ad-buttons"><button class="task-action" data-ad="merge">Автообъединение · 5 мин<small></small></button><button class="task-action" data-ad="sort">Автораспределение · 5 мин<small></small></button></div><p id="boostStatus"></p></div><div class="merge-board-frame"><div class="board" id="board" aria-label="Поле объединения 7 на 7"></div></div>
+      <div class="workshop-bottom">
+        <div class="order-preview ornate-panel"><div class="mini-portrait"><img id="orderPortrait" src="assets/portrait-ellie.png" alt="Житель"></div><div class="preview-copy"><small>ПРОСЬБА ЖИТЕЛЯ</small><b id="nextOrderTitle">Материалы для Элли</b><span id="nextOrderText">Собери первые материалы для деревни.</span></div><button class="round-gold" id="openOrders">›</button></div>
+        <div class="energy-panel ornate-panel"><div class="energy-line"><b>⚡ Энергия</b><strong id="energyDetail">100 / 100</strong></div><div class="progress-track"><i id="energyFill"></i></div><small id="energyTimer">Энергия полная</small><small id="fullEnergyTimer"></small></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-buildings">
+      <div class="buildings-backdrop"></div>
+      <div class="screen-heading ornate-panel"><span class="heading-emblem">🏗️</span><div><small>РАЗВИВАЙ СВОЁ ПОСЕЛЕНИЕ</small><h1>Строительство и развитие</h1></div><span class="board-count" id="townStage">Хутор · этап 1/5</span></div>
+      <div class="building-management ornate-panel">
+        <div class="panel-ribbon">✦ Возрождение долины ✦</div>
+        <div class="building-summary"><div><b id="mainQuest">Прогресс поселения</b><small id="questHint">Восстанови и улучши постройки, чтобы увеличить доход.</small></div><div class="restore-progress"><div class="progress-track"><i id="restoreFill"></i></div><b id="restorePercent">0%</b></div></div>
+        <div id="mapBuildings" class="map-buildings" hidden></div>
+        <div id="buildingTasks" class="building-tasks"></div>
+        <div class="income-box"><div><b>Казна поселения</b><small id="incomeRate"></small><strong id="incomeAmount">0 монет</strong></div><button id="collectIncome" class="green-button">Собрать доход</button></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-orders">
+      <div class="screen-heading ornate-panel"><span class="heading-emblem">📜</span><div><small>ПРОСЬБЫ ЖИТЕЛЕЙ</small><h1>Заказы долины</h1></div><span class="board-count" id="orderProgress">0 / 16</span></div>
+      <p class="section-intro">Помогай жителям, собирай ресурсы и получай монеты, опыт и звёзды восстановления.</p>
+      <div class="quest-board ornate-panel"><div class="panel-ribbon">Летопись поселения</div><div id="questList"></div><div class="panel-ribbon">Ежедневные поручения</div><div id="dailyList"></div></div><div class="orders-grid" id="ordersList"></div>
+    </section>
+
+    <section class="screen" id="screen-collection">
+      <div class="screen-heading ornate-panel"><span class="heading-emblem">📚</span><div><small>КНИГА РЕМЕСЛА</small><h1>Коллекция предметов</h1></div><span class="board-count"><b id="merged">0</b> объединений</span></div>
+      <p class="section-intro">Открывай новые уровни предметов, объединяя ресурсы в мастерской.</p>
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+    <section class="screen" id="screen-games"><div class="screen-heading ornate-panel"><span class="heading-emblem">♜</span><div><small>ПРАЗДНИК В ДОЛИНЕ</small><h1>Игры жителей</h1></div></div><div class="arcade ornate-panel"><p>Отдохни от строительства. За каждую игру можно получить награду до 3 раз в день. Вход бесплатный.</p><div class="arcade-menu"><button class="green-button" data-game="memory">Пары предметов</button><button class="green-button" data-game="harvest">Сад Элли</button><button class="green-button" data-game="sequence">Магические руны</button><button class="green-button" data-game="fish">Рыбалка</button><button class="green-button" data-game="smith">Ремесленная головоломка</button><button class="green-button" data-game="path">Лесные тропы</button></div><p id="arcadeQuota"></p><div id="arcadeArea"></div></div></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-button" data-screen="buildings"><span>⚒️</span><b>Строительство</b></button>
+    <button class="nav-button" data-screen="workshop"><span>🎒</span><b>Инвентарь</b></button>
+    <button class="nav-button" id="wardrobeNav"><span>👗</span><b>Гардероб</b></button>
+    <button class="nav-button" data-screen="collection"><span>📖</span><b>Коллекции</b></button>
+    <button class="nav-button" data-screen="games"><span>🎲</span><b>Мини-игры</b></button>
+    <button class="nav-button" id="shopNav"><span>🏪</span><b>Магазин</b></button>
+  </nav>
+  <footer class="footnote">Забытое королевство · версия 1.0 · прогресс сохраняется в этом браузере</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal ornate-panel"><div class="modal-sparkle" id="modalEmoji">✨</div><h2 id="modalTitle">Готово!</h2><p id="modalText"></p><button class="green-button" id="modalClose">Продолжить</button></div></div>
+<div id="tutorialCard" class="tutorial-card ornate-panel" hidden><span class="guide-portrait"><img src="assets/portrait-ellie.png" alt="Элли"><i class="cape forest" aria-hidden="true"></i></span><div class="tutorial-copy"><small id="tutorialStep"></small><b id="tutorialTitle"></b><p id="tutorialText"></p><button class="green-button" id="tutorialNext">Начать</button><button class="tutorial-skip" id="tutorialSkip">Пропустить</button></div></div>
+<div class="modal-backdrop" id="profileModal"><form class="modal ornate-panel" id="profileForm"><h2>Профиль хранителя</h2><p>Создай своего героя и назови поселение.</p><label>Имя хранителя<input id="playerInput" required maxlength="24" placeholder="Твоё имя"></label><label>Название поселения<input id="townInput" required maxlength="30" placeholder="Зелёная долина"></label><div id="avatarChoices" class="avatar-choices"></div><div class="wardrobe"><label>Одежда хранителя<select id="heroWear"><option value="forest">Лесной плащ</option><option value="royal">Королевская мантия</option><option value="artisan">Кожаный жилет</option><option value="moon">Лунная накидка</option></select></label><div id="heroPreview" class="wardrobe-preview"></div><label>Имя гида<input id="guideName" maxlength="24" placeholder="Элли"></label><label>Внешность гида<select id="guideFace"><option value="ellie">Элли</option><option value="bruno">Бруно</option><option value="toren">Торен</option><option value="mira">Мира</option><option value="arden">Арден</option></select></label><label>Одежда гида<select id="guideWear"><option value="forest">Лесной плащ</option><option value="royal">Королевская мантия</option><option value="artisan">Кожаный жилет</option><option value="moon">Лунная накидка</option></select></label><div id="guidePreview" class="wardrobe-preview"></div></div><button class="green-button" type="submit">Сохранить профиль</button><button type="button" class="task-action" id="profileCancel">Закрыть</button><small>Локальный профиль · без регистрации ВКонтакте</small></form></div><div class="modal-backdrop" id="tradeModal"><div class="modal ornate-panel"><h2>Лавка ресурсов</h2><p>Обменивай игровые кристаллы на ресурсы.</p><button class="green-button" id="tradeEnergy">5 кристаллов → 25 энергии</button><button class="green-button" id="tradeCoins">10 кристаллов → 150 монет</button><div class="ad-buttons shop-offers"><button class="task-action" data-ad="energy">+25 энергии за видео<small></small></button><button class="task-action" data-ad="coins">+150 монет за видео<small></small></button><div class="coin-packs"><b>Наборы монет · будущие покупки</b><div><span>500 монет</span><button type="button" disabled>Недоступно</button></div><div><span>1 500 монет</span><button type="button" disabled>Недоступно</button></div><div><span>5 000 монет</span><button type="button" disabled>Недоступно</button></div><small>Покупки включатся после настройки товаров и платёжного сервера ВК. Сейчас деньги не списываются.</small></div></div><button class="task-action" id="tradeClose">Закрыть</button></div></div><div id="adWait" hidden role="status" aria-live="polite"><div class="ornate-panel">Запрос рекламного видео…<small>Награда появится только после подтверждения просмотра.</small></div></div><div id="guideShade" hidden></div><div id="guideArrow" hidden aria-hidden="true">↓</div><script src="game.js"></script>
+</body>
+</html>
