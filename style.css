@@ -182,3 +182,47 @@ html,body{width:100%;height:100%;overflow:hidden;background:#17140f}
 .bottom-nav{z-index:30;flex:0 0 auto;min-height:0;max-height:none;overflow:visible}
 .game-stage{flex:1 1 0;min-height:0}
 @media(max-width:780px){#screen-kingdom.active{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:10px}.map-title{order:0;align-self:center}.village-view{order:1;flex:none;height:310px;min-height:310px;margin:0;align-self:stretch}.hero-art{display:none}.story-chapter{order:2;flex:none}.home-quest-panel{order:3;flex:none;max-height:none}.home-merge-panel{order:4;flex:none;max-width:none!important}.home-reward-panel{order:5;flex:none}.village-building span{font-size:10px}.village-building img{max-height:95px}.home-merge-panel[open]{max-height:none}.home-board{max-height:260px}}
+
+/* 1.0.4: keep the full guide portrait visible at every viewport */
+#screen-kingdom .hero-art{
+  display:flex!important;
+  position:absolute;
+  left:1.5%;
+  bottom:1.5%;
+  top:auto;
+  width:clamp(135px,17vw,235px);
+  height:auto;
+  aspect-ratio:295 / 745;
+  max-height:78%;
+  z-index:4;
+  overflow:visible;
+  align-items:flex-end;
+  justify-content:center;
+  opacity:1;
+  filter:drop-shadow(0 8px 12px #100b08a8);
+  pointer-events:none;
+}
+#screen-kingdom .hero-art img{
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  object-position:center bottom;
+  transform:none;
+  clip-path:none;
+  mask-image:none;
+}
+@media(max-width:780px){
+  #screen-kingdom .hero-art{
+    display:flex!important;
+    left:2px;
+    bottom:2px;
+    width:clamp(82px,24vw,125px);
+    height:auto;
+    max-height:34%;
+    z-index:4;
+    opacity:.96;
+  }
+}
