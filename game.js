@@ -168,7 +168,7 @@ const chapters=[
 ['V','Наследие хранителя','arden','Арден раскрыл тайну шторма: магия долины угасла, когда жители покинули её. Заверши дворец и преврати поселение в процветающий город.']
 ];
 let district=0;
-function buildingArt(b){return b.asset?'<span class="task-emoji"><img src="assets/'+b.asset+'-restored.png" alt=""></span>':'<span class="task-emoji">'+b.emoji+'</span>';}
+function buildingArt(b){return '<span class="task-emoji building-vector-art">'+buildingSceneSvg(b,buildingLevel(b)||1)+'</span>';}
 function buildingStatus(b){if(state.restored.includes(b.id))return 'Уровень '+buildingLevel(b)+' · +'+formatRate(rate(b))+' монет/час';if(!buildingUnlocked(b))return 'Закрыто · предыдущие постройки';const coins=Math.max(0,b.cost-state.coins),stars=Math.max(0,b.stars-state.stars);return coins||stars?'Не хватает: '+[coins?coins+' монет':'',stars?stars+' зв.':''].filter(Boolean).join(', '):'Можно построить';}
 function openBuilding(b){const built=state.restored.includes(b.id),unlocked=buildingUnlocked(b),cost=built?upgradeCost(b):b.cost,max=built&&buildingLevel(b)>=5;const box=$('buildingDialog');$('buildingDialogArt').innerHTML=buildingArt(b);$('buildingDialogTitle').textContent=b.name;$('buildingDialogText').textContent=built?'Уровень '+buildingLevel(b)+' / 5 · доход '+formatRate(rate(b))+' монет/час':b.desc;$('buildingDialogStatus').textContent=max?'Максимальный уровень':!unlocked?'Сначала построй '+BUILDINGS.find(x=>!state.restored.includes(x.id))?.name:buildingStatus(b);const action=$('buildingDialogAction');action.textContent=max?'Максимум':!unlocked?'Закрыто':(built?'Улучшить · ':'Построить · ')+cost+' монет'+(!built&&b.stars?' · '+b.stars+' зв.':'');action.disabled=max||!unlocked||state.coins<cost||(!built&&state.stars<b.stars);action.onclick=()=>{box.classList.remove('open');built?upgrade(b):restore(b);};$('buildingDialogOrders').hidden=built||!unlocked||state.stars>=b.stars;$('buildingDialogOrders').onclick=()=>{box.classList.remove('open');switchScreen('orders');};box.classList.add('open');updateTutorial();}
 function buildingSceneSvg(b,level){
@@ -226,7 +226,7 @@ function renderVillageStory(){
  for(const [i,b] of BUILDINGS.filter(x=>x.stage===district).entries()){
   const built=state.restored.includes(b.id),available=buildingUnlocked(b),el=document.createElement('button');
   el.type='button';el.className='village-building village-object '+(built?'built':available?'available':'locked')+' object-'+b.id;
-  el.dataset.buildingId=b.id;el.style.left=positions[i].x+'%';el.style.top=positions[i].y+'%';el.style.width=positions[i].w+'%';
+  el.dataset.buildingId=b.id;el.dataset.level=built?buildingLevel(b):0;if(built)el.classList.add('level-'+buildingLevel(b));el.style.left=positions[i].x+'%';el.style.top=positions[i].y+'%';el.style.width=positions[i].w+'%';
   const art=document.createElement('span');art.className='village-building-art';art.innerHTML=built?buildingSceneSvg(b,buildingLevel(b)):plotFoundationSvg();
   const label=document.createElement('span');label.className='village-building-label';
   const title=document.createElement('b');title.textContent=b.name;
