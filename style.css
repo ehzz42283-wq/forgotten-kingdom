@@ -226,3 +226,43 @@ html,body{width:100%;height:100%;overflow:hidden;background:#17140f}
     opacity:.96;
   }
 }
+
+/* 2.0: quiet, village-first interface */
+#screen-kingdom.active{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);grid-template-rows:auto minmax(250px,1fr) auto;gap:12px;padding:14px;align-items:stretch}
+#screen-kingdom .dashboard-bg{background-image:url('assets/valley-plots.webp');background-size:cover;background-position:center}
+#screen-kingdom .map-title{grid-column:1;grid-row:1;position:relative;inset:auto;transform:none;align-self:start;justify-self:center;z-index:5}
+#screen-kingdom .village-view{grid-column:1;grid-row:2;min-height:250px;margin:0;align-self:stretch}
+.home-side{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:12px;min-width:0;z-index:5;overflow:auto;align-items:stretch}
+.home-side .story-chapter,.home-side .home-quest-panel{position:relative;inset:auto;width:100%;max-height:none;flex:none;box-sizing:border-box}
+.story-chapter summary,.boost-bar summary,.quest-board summary{cursor:pointer;list-style-position:inside;color:inherit;font-weight:bold;padding:5px}
+.story-chapter summary .chapter-heading{display:inline-flex;vertical-align:middle;width:calc(100% - 25px)}
+.home-actions{grid-column:1;grid-row:3;display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+.home-actions .green-button{min-height:48px;font-size:16px}
+.secondary-game-button{width:100%;padding:10px;border:1px solid #a87a3d;border-radius:10px;background:#fff0d4;color:#68441f;font:bold 14px Arial;margin-top:8px}
+#ordersDot{display:none;width:9px;height:9px;background:#72ad3e;border-radius:50%;float:right;margin-top:4px}
+.guide-small{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:0;flex:1;overflow:visible}
+.guide-small img{width:min(120px,100%);height:auto;max-height:160px;object-fit:contain;object-position:center;filter:drop-shadow(0 5px 8px #0007);border-radius:16px;border:2px solid #d5ab61;background:#3a2819}
+.guide-small span{font:bold 13px Arial;color:#fff4d8;background:#382619d9;padding:5px 12px;border-radius:12px;margin-top:4px}
+.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;flex:none}
+.bottom-nav .nav-button{min-height:54px}
+.bottom-nav .nav-button b{font-size:clamp(11px,1.3vw,16px)}
+.more-menu{display:flex;flex-direction:column;gap:10px;max-height:85dvh;overflow:auto}
+.more-menu .green-button{min-height:44px;font-size:15px}
+.daily-bonus{background:#e8c994;border:1px solid #b78440;border-radius:12px;padding:12px}
+.daily-bonus p{margin:6px 0}
+.workshop-help{font:600 14px/1.5 Arial;color:#593820;background:#fff0cf;border:1px solid #d2a052;border-radius:12px;width:min(760px,94%);margin:8px auto;padding:10px;text-align:center}
+.boost-bar{padding:8px 12px}.boost-bar summary{font-size:15px}.boost-bar .ad-buttons{margin-top:8px}
+#screen-orders .order-card.done{opacity:.68}
+#screen-orders .quest-board{margin-top:12px}
+.village-atmosphere{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.village-atmosphere i{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe5a0;box-shadow:0 0 12px 4px #ffe0a055;animation:firefly 6s ease-in-out infinite alternate}
+.village-atmosphere i:nth-child(1){left:16%;top:54%}.village-atmosphere i:nth-child(2){left:34%;top:76%;animation-delay:-2s}.village-atmosphere i:nth-child(3){left:47%;top:35%;animation-delay:-4s}.village-atmosphere i:nth-child(4){left:57%;top:68%;animation-delay:-1s}.village-atmosphere i:nth-child(5){left:65%;top:47%;animation-delay:-3s}
+@keyframes firefly{0%{transform:translate(0,12px);opacity:.2}50%{opacity:.85}100%{transform:translate(18px,-25px);opacity:.35}}
+@keyframes mergeGlow{0%{box-shadow:0 0 0 2px #fff3a3,0 0 30px #ffdc65}100%{box-shadow:0 0 0 0 transparent}}
+.cell.merge-spark{animation:mergeGlow .65s ease-out}
+.modal-backdrop.open .modal{animation:windowIn .22s ease-out}
+@keyframes windowIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled):active{transform:scale(.97)}
+.village-building:not(:disabled):active{transform:translate(-50%,-50%) scale(.96)}
+@media(max-width:780px){#screen-kingdom.active{display:flex;flex-direction:column;gap:10px;padding:8px}#screen-kingdom .map-title{order:0}#screen-kingdom .village-view{order:1;height:clamp(240px,45dvh,350px);min-height:240px;flex:none} .home-actions{order:2;flex:none;gap:7px}.home-actions .green-button{font-size:13px;min-height:42px;padding:8px}.home-side{order:3;flex:none;overflow:visible;gap:8px}.guide-small{display:none}.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;gap:2px}.bottom-nav .nav-button{min-height:48px}.bottom-nav .nav-button b{font-size:10px}.bottom-nav .nav-button span{width:28px;height:28px;font-size:18px}.workshop-help{font-size:12px}.more-menu{padding:14px}}
+@media(prefers-reduced-motion:reduce){.village-atmosphere i,.cell.merge-spark,.modal-backdrop.open .modal{animation:none!important}button{transition:none!important}}
