@@ -45,6 +45,10 @@
         <button class="generator stone-gen" data-generator="stone"><span><img src="assets/stone-3.png" alt=""></span><b>Каменоломня</b><small>−1 энергия</small></button>
         <button class="generator flower-gen" data-generator="flower"><span><img src="assets/flower-4.png" alt=""></span><b>Оранжерея</b><small>−1 энергия</small></button>
       </div>
+      <section class="workshop-orders ornate-panel" aria-label="Заказы жителей">
+        <div class="workshop-orders-head"><div><small>ПРОСЬБЫ ЖИТЕЛЕЙ</small><b>Заказы рядом</b><span id="workshopOrderProgress">Активные заказы</span></div><button id="workshopAllOrders" class="task-action">Все заказы ›</button></div>
+        <div class="workshop-orders-list" id="workshopOrdersList"></div>
+      </section>
       <p class="workshop-help">1. Нажми генератор. 2. Выбери два одинаковых предмета. 3. Сдай готовый заказ.</p><details class="boost-bar ornate-panel"><summary>Усиления мастерской</summary><div class="ad-buttons"><button class="task-action" data-ad="merge">Автообъединение · 5 мин<small></small></button><button class="task-action" data-ad="sort">Автораспределение · 5 мин<small></small></button></div><p id="boostStatus"></p></details><div class="merge-board-frame"><div class="board" id="board" aria-label="Поле объединения 7 на 7"></div></div>
       <div class="workshop-bottom">
         <div class="order-preview ornate-panel"><div class="mini-portrait"><img id="orderPortrait" src="assets/portrait-ellie.png" alt="Житель"></div><div class="preview-copy"><small>ПРОСЬБА ЖИТЕЛЯ</small><b id="nextOrderTitle">Материалы для Элли</b><span id="nextOrderText">Собери первые материалы для деревни.</span></div><button class="round-gold" id="openOrders" aria-label="Открыть заказы">Заказы ›</button></div>
