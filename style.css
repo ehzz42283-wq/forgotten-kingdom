@@ -391,3 +391,8 @@ button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled
  #screen-workshop .merge-board-frame{width:min(480px,calc(100vw - 14px),calc(100dvh - 360px))}
 }
 @media(prefers-reduced-motion:reduce){.cell.item-spawn::before,.cell.item-spawn::after,.cell.item-spawn .resource-object{animation:none!important}}
+
+@media(max-width:900px){
+ #screen-workshop .workshop-bottom{display:none}
+ #screen-workshop .merge-board-frame{width:min(540px,calc(100vw - 20px),calc(100dvh - 355px))}
+}
