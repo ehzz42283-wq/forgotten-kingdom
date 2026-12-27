@@ -626,3 +626,121 @@ button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled
  #screen-games .arcade-game-copy b{font-size:15px}
  #screen-games .arcade-game-copy small{font-size:11px}
 }
+
+
+/* 2.4.5: full-map coordinate plane; building bases stay anchored to terrain */
+#screen-kingdom.active{
+ display:block!important;position:absolute;inset:0;
+ width:auto;height:auto;min-width:0;min-height:0;
+ padding:0!important;overflow:hidden!important;
+}
+#screen-kingdom>.dashboard-bg,
+#screen-kingdom>.dashboard-vignette{
+ position:absolute;inset:0;width:100%;height:100%;
+}
+#screen-kingdom>.dashboard-bg{
+ background-image:url('assets/valley-plots.webp');
+ background-size:100% 100%;background-position:center;background-repeat:no-repeat;
+ transform:none;
+}
+#screen-kingdom>.map-title{
+ position:absolute;top:12px;left:50%;right:auto;bottom:auto;
+ transform:translateX(-50%);z-index:7;
+ margin:0;max-width:calc(100% - 24px);white-space:nowrap;
+}
+#screen-kingdom>.village-view{
+ position:absolute;inset:0;width:100%;height:100%;
+ min-width:0;min-height:0;margin:0;padding:0;
+ grid-column:auto;grid-row:auto;
+ overflow:visible;isolation:isolate;
+ pointer-events:none;z-index:4;
+}
+#screen-kingdom .village-building.village-object{
+ position:absolute;transform:translate(-50%,-100%);
+ transform-origin:50% 100%;
+ pointer-events:auto;z-index:4;
+}
+#screen-kingdom .village-building.village-object:hover{
+ transform:translate(-50%,-102%) scale(1.035);z-index:12;
+}
+#screen-kingdom .village-building.village-object:active{
+ transform:translate(-50%,-99%) scale(.98);
+}
+#screen-kingdom>.district-tabs{
+ position:absolute;left:50%;bottom:62px;
+ transform:translateX(-50%);z-index:8;
+ grid-column:auto;grid-row:auto;
+ width:max-content;max-width:calc(100% - 24px);
+ justify-content:center;flex-wrap:wrap;
+}
+#screen-kingdom>.home-actions{
+ position:absolute;left:50%;bottom:9px;
+ transform:translateX(-50%);z-index:8;
+ grid-column:auto;grid-row:auto;
+ width:max-content;max-width:calc(100% - 20px);
+ justify-content:center;flex-wrap:wrap;
+}
+#screen-kingdom>.home-side{
+ position:absolute;top:12px;right:12px;bottom:12px;
+ width:clamp(300px,22vw,380px);max-width:calc(100% - 24px);
+ min-width:0;min-height:0;max-height:none;
+ grid-column:auto;grid-row:auto;
+ display:flex;flex-direction:column;align-items:stretch;gap:10px;
+ overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+ z-index:10;padding:0 3px 8px 0;box-sizing:border-box;
+}
+#screen-kingdom>.home-side .story-chapter,
+#screen-kingdom>.home-side .home-quest-panel{
+ position:relative;inset:auto;width:100%;min-width:0;
+ max-height:none;flex:none;box-sizing:border-box;
+}
+#screen-kingdom>.home-side .guide-small{
+ flex:0 0 auto;min-height:0;max-height:190px;
+}
+#screen-kingdom>.home-side .guide-small img{
+ max-height:150px;object-fit:contain;object-position:center bottom;
+}
+@media(max-width:900px){
+ #screen-kingdom.active{
+  display:flex!important;position:absolute;inset:0;
+  flex-direction:column;align-items:stretch;gap:8px;
+  padding:8px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ }
+ #screen-kingdom>.map-title{
+  position:relative;inset:auto;left:auto;right:auto;bottom:auto;
+  transform:none;order:0;align-self:center;max-width:95%;
+ }
+ #screen-kingdom>.village-view{
+  position:relative;inset:auto;left:auto;top:auto;
+  width:100%;height:clamp(310px,49dvh,460px);
+  min-height:310px;flex:0 0 auto;order:1;
+  overflow:visible;pointer-events:auto;
+ }
+ #screen-kingdom>.district-tabs{
+  position:relative;left:auto;bottom:auto;transform:none;
+  order:2;align-self:center;width:100%;max-width:100%;
+ }
+ #screen-kingdom>.home-actions{
+  position:relative;left:auto;bottom:auto;transform:none;
+  order:3;align-self:center;width:100%;max-width:100%;
+ }
+ #screen-kingdom>.home-side{
+  position:relative;inset:auto;order:4;width:100%;max-width:100%;
+  max-height:none;overflow:visible;min-height:0;padding:0;
+ }
+ #screen-kingdom>.home-side .guide-small{display:none}
+ #screen-kingdom .village-building .village-building-art{height:clamp(76px,14vh,112px)}
+ #screen-kingdom .village-building .village-building-label{max-width:150%;min-width:0}
+}
+@media(max-width:480px){
+ #screen-kingdom>.village-view{height:330px;min-height:330px}
+ #screen-kingdom .village-building .village-building-art{height:76px}
+ #screen-kingdom .village-building .village-building-label b{font-size:9px}
+ #screen-kingdom .village-building .village-building-label small{font-size:8px}
+ #screen-kingdom>.district-tabs{gap:4px}
+ #screen-kingdom .district-tab{padding:7px 8px;font-size:10px}
+ #screen-kingdom>.home-actions .green-button{min-height:40px;padding:7px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #screen-kingdom .village-building.village-object{transition:none!important}
+}
