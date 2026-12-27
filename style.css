@@ -499,3 +499,26 @@ button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled
  #screen-workshop .cell .resource-object{width:88%;height:88%}
  #screen-workshop .workshop-bottom{display:flex;flex-direction:column}
 }
+
+
+/* 2.4.1: use illustrated map sprites instead of flat building glyphs */
+.village-building .village-building-art>img{
+ display:block;width:100%;height:100%;max-height:none;object-fit:contain;
+ object-position:center bottom;image-rendering:auto;
+ filter:drop-shadow(0 10px 8px #1a120b99) saturate(1.08) contrast(1.03);
+ transform:translateZ(0);
+}
+.village-building.available .village-building-art>img{
+ filter:drop-shadow(0 10px 8px #1a120b99) saturate(1.05) brightness(.96);
+}
+.village-building.locked .village-building-art>img{
+ filter:grayscale(.48) brightness(.78) drop-shadow(0 7px 5px #1a120b88);
+}
+.village-building.level-2 .village-building-art>img{filter:drop-shadow(0 10px 8px #1a120b99) saturate(1.12) brightness(1.02)}
+.village-building.level-3 .village-building-art>img{filter:drop-shadow(0 10px 8px #1a120b99) saturate(1.16) brightness(1.04)}
+.village-building.level-4 .village-building-art>img{filter:drop-shadow(0 10px 8px #1a120b99) saturate(1.2) brightness(1.07)}
+.village-building.level-5 .village-building-art>img{filter:drop-shadow(0 0 10px #f4d57b99) drop-shadow(0 10px 8px #1a120b99) saturate(1.25) brightness(1.1)}
+@media(max-width:780px){
+ .village-building .village-building-art{height:clamp(82px,15vh,132px)}
+ .village-building .village-building-art>img{width:100%;height:100%;object-fit:contain}
+}
