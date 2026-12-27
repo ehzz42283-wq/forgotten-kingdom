@@ -396,3 +396,57 @@ button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled
  #screen-workshop .workshop-bottom{display:none}
  #screen-workshop .merge-board-frame{width:min(540px,calc(100vw - 20px),calc(100dvh - 355px))}
 }
+
+/* 2.3 — map buildings are part of the world, not floating PNG cards */
+.village-view{overflow:visible}
+.village-building.village-object{
+ position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+ gap:0;padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;
+ transform:translate(-50%,-50%);filter:none;min-width:0;cursor:pointer;z-index:4;
+}
+.village-building.village-object:hover{transform:translate(-50%,-52%) scale(1.035);z-index:12}
+.village-building.village-object:active{transform:translate(-50%,-49%) scale(.98)}
+.village-building .village-building-art{
+ display:block;position:relative;width:100%;height:clamp(92px,17vh,158px);
+ padding:0;margin:0;background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;max-width:none;overflow:visible;
+ filter:drop-shadow(0 8px 6px #1a170f88);
+}
+.village-building .building-scene-svg{display:block;width:100%;height:100%;overflow:visible}
+.village-building .village-building-label{
+ position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;
+ max-width:145%;min-width:max-content;padding:4px 9px;margin-top:-3px;
+ border:1px solid #d5ad68;border-radius:8px;
+ background:linear-gradient(180deg,#49301fef,#261a13f2)!important;
+ color:#fff0c8!important;box-shadow:0 3px 7px #1a120b99,inset 0 1px #fff3c2;
+ text-align:center;white-space:normal;
+}
+.village-building .village-building-label b{font:bold clamp(10px,.85vw,13px)/1.15 Arial,sans-serif;color:#fff0c8}
+.village-building .village-building-label small{font:600 clamp(8px,.68vw,10px)/1.2 Arial,sans-serif;color:#e8c98f}
+.village-building.available .village-building-label{background:linear-gradient(#476c35f2,#294a27f2)!important}
+.village-building.locked{opacity:.68}
+.village-building.locked .village-building-art{filter:grayscale(.8) drop-shadow(0 5px 4px #1a170f66)}
+.village-building.level-1 .village-building-art{transform:scale(.88);transform-origin:center bottom}
+.village-building.level-2 .village-building-art{transform:scale(.93);transform-origin:center bottom}
+.village-building.level-3 .village-building-art{transform:scale(.98);transform-origin:center bottom}
+.village-building.level-4 .village-building-art{transform:scale(1.04);transform-origin:center bottom}
+.village-building.level-5 .village-building-art{transform:scale(1.1);transform-origin:center bottom;filter:drop-shadow(0 0 9px #f4d57b99) drop-shadow(0 8px 6px #1a170f88)}
+.village-building.build-flash .village-building-art{animation:villageBuildReveal .85s cubic-bezier(.16,.78,.22,1.18)}
+@keyframes villageBuildReveal{0%{opacity:0;transform:translateY(-28px) scale(.5);filter:brightness(2.2) drop-shadow(0 0 20px #ffe58a)}55%{opacity:1;transform:translateY(4px) scale(1.12)}78%{transform:translateY(-2px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.building-vector-art{width:54px!important;height:42px!important;padding:0!important;background:transparent!important;overflow:visible!important}
+.building-vector-art .building-scene-svg{width:100%;height:100%;display:block}
+.building-dialog .building-vector-art{width:120px!important;height:92px!important}
+@media(max-width:780px){
+ .village-building .village-building-art{height:clamp(70px,13vh,112px)}
+ .village-building .village-building-label{padding:3px 6px;max-width:155%;margin-top:-2px}
+ .village-building .village-building-label b{font-size:9px}
+ .village-building .village-building-label small{font-size:8px}
+ .village-building.level-5 .village-building-art{transform:scale(1.04)}
+ .building-vector-art{width:46px!important;height:36px!important}
+ .building-dialog .building-vector-art{width:100px!important;height:78px!important}
+}
+@media(max-height:700px){
+ .village-building .village-building-art{height:clamp(68px,14vh,112px)}
+ .village-building .village-building-label{padding:2px 6px}
+}
+@media(prefers-reduced-motion:reduce){.village-building.build-flash .village-building-art{animation:none}}
