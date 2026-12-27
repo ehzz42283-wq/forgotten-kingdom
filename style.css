@@ -744,3 +744,6 @@ button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled
 @media(prefers-reduced-motion:reduce){
  #screen-kingdom .village-building.village-object{transition:none!important}
 }
+
+/* VK account storage: startup dialog and compact save indicator. */
+#cloudBoot[hidden],#cloudBadge[hidden]{display:none!important}#cloudBoot{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:#1f170fe8;padding:18px;box-sizing:border-box}.cloud-boot-panel{width:min(440px,100%);box-sizing:border-box;padding:24px;text-align:center;color:#3e2818}.cloud-boot-panel h2{margin:0 0 12px;color:#51351f;font: bold 22px Georgia,serif}.cloud-boot-panel p{line-height:1.55}.cloud-boot-panel #cloudBootChoices{display:flex;flex-direction:column;gap:8px;margin-top:16px}.cloud-boot-panel .green-button{font-size:14px;padding:12px}#cloudBadge{color:#e8d9a8;font-size:10px;font-weight:bold;white-space:nowrap}#cloudStatus{display:block;line-height:1.5;margin-top:6px}
