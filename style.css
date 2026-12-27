@@ -285,3 +285,109 @@ button:not(:disabled){transition:filter .15s,transform .15s}button:not(:disabled
 @keyframes buildReveal{0%{filter:brightness(1.7);opacity:.2}100%{filter:none;opacity:1}}.village-plot.build-flash{animation:buildReveal .65s ease-out}
 @media(max-width:780px){#screen-kingdom .district-tabs{order:1}#screen-kingdom .village-view{order:2;height:350px;min-height:350px}.home-actions{order:3}.home-side{order:4}.district-tab{font-size:11px;padding:7px}.village-plot{width:43%;padding:5px}.village-plot b{font-size:12px}.village-plot small{font-size:10px}.village-plot .task-emoji{width:48px;height:48px}#buildingTasks{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.village-plot.build-flash{animation:none}}
+
+/* 2.2 — physical merge pieces, live orders and VK WebView sizing */
+#screen-workshop.active{
+ display:flex;flex-direction:column;align-items:center;gap:6px;
+ min-height:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;
+ padding:7px 8px 12px;overscroll-behavior:contain;
+}
+#screen-workshop .screen-heading{
+ width:min(760px,96%);box-sizing:border-box;margin:0 auto 2px;
+ min-height:52px;padding:6px 14px;border-radius:17px;
+}
+#screen-workshop .screen-heading h1{font-size:clamp(16px,2vw,22px);line-height:1.12}
+#screen-workshop .heading-emblem{width:38px;height:38px;font-size:23px}
+#screen-workshop .generator-bar{width:min(760px,96%);margin:0 auto;gap:7px}
+#screen-workshop .generator{flex:1;min-width:0;padding:5px 8px;grid-template-columns:34px minmax(0,1fr);column-gap:5px}
+#screen-workshop .generator span{width:32px;height:32px}
+#screen-workshop .generator b{font-size:clamp(11px,1.3vw,14px)}
+#screen-workshop .generator small{font-size:11px}
+.workshop-orders{
+ width:min(760px,96%);box-sizing:border-box;margin:0 auto;padding:7px 9px;
+ border:3px solid #bd8743;border-radius:15px;
+ background:linear-gradient(145deg,#fff0cf,#e4c18b);
+ box-shadow:inset 0 0 0 1px #fff8df,0 4px 10px #0007;color:#56351e;
+}
+.workshop-orders-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.workshop-orders-head>div{display:grid;grid-template-columns:1fr;gap:1px;min-width:0}
+.workshop-orders-head small{font:bold 9px Arial,sans-serif;letter-spacing:1px;color:#98703e}
+.workshop-orders-head b{font:bold 15px Georgia}
+.workshop-orders-head span{font:10px Arial,sans-serif;color:#765735}
+.workshop-orders-head .task-action{margin:0;padding:6px 9px;white-space:nowrap}
+.workshop-orders-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.workshop-order-card{display:flex;flex-direction:column;justify-content:space-between;gap:5px;min-width:0;padding:6px 7px;border:1px solid #bd8a4c;border-radius:10px;background:linear-gradient(145deg,#fff7df,#ecd1a0);box-shadow:inset 0 1px 0 #fff}
+.workshop-order-card.ready{border:2px solid #6f9e3b;background:linear-gradient(145deg,#f6f7d8,#dce8b6)}
+.workshop-order-head{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.workshop-order-head b{font:bold 11px/1.2 Georgia;color:#56351e;overflow-wrap:anywhere}
+.workshop-order-head>span{font:bold 9px Arial;color:#91611d;white-space:nowrap}
+.workshop-order-ingredients{display:flex;align-items:center;gap:7px;min-height:30px}
+.workshop-order-item{display:flex;align-items:center;gap:2px;font:bold 10px Arial;color:#694522}
+.resource-object{display:grid;place-items:center;position:relative;width:100%;height:100%;transform:translateY(-1px);filter:drop-shadow(0 3px 2px #4c321b66);pointer-events:none}
+.resource-object svg{display:block;width:100%;height:100%;overflow:visible}
+.resource-object.resource-mini{width:27px;height:27px;flex:none;filter:drop-shadow(0 1px 1px #4c321b66)}
+.workshop-order-foot{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.workshop-order-foot>small{font:10px Arial;color:#84643f}
+.workshop-deliver{min-height:27px;padding:5px 9px;font-size:10px;white-space:nowrap}
+.workshop-help{width:min(760px,96%);box-sizing:border-box;margin:0 auto;padding:6px 9px;font:11px/1.25 Arial,sans-serif}
+#screen-workshop .boost-bar{width:min(760px,96%);box-sizing:border-box;margin:0 auto;padding:5px 9px;border-width:2px;border-radius:12px}
+#screen-workshop .boost-bar summary{font-size:12px;padding:2px}
+#screen-workshop .merge-board-frame{
+ width:min(540px,calc(100vw - 20px),calc(100dvh - 390px));
+ max-width:100%;box-sizing:border-box;margin:0 auto;padding:7px;border-width:4px;border-radius:16px;
+}
+#screen-workshop .board{
+ width:100%;aspect-ratio:1;box-sizing:border-box;
+ grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));
+ gap:clamp(2px,.45vw,5px);padding:5px;
+}
+#screen-workshop .cell{width:100%;height:100%;min-height:0;aspect-ratio:auto;border-radius:6px}
+#screen-workshop .cell .level-tag{font-size:clamp(8px,.7vw,10px);min-width:11px}
+#screen-workshop .workshop-bottom{width:min(540px,96%);margin:0 auto;gap:6px}
+#screen-workshop .workshop-bottom .order-preview{display:none}
+#screen-workshop .energy-panel{width:100%;box-sizing:border-box;padding:6px 10px}
+#screen-workshop .energy-line{font-size:11px;margin-bottom:3px}
+#screen-workshop .energy-panel>small{font-size:10px}
+.cell.item-spawn::before{content:"";position:absolute;z-index:1;left:15%;right:15%;bottom:10%;height:18%;border-radius:50%;background:#fff1a7;filter:blur(5px);animation:objectImpact .72s ease-out both}
+.cell.item-spawn .resource-object{animation:objectDrop .72s cubic-bezier(.16,.78,.22,1.18) both}
+.cell.item-spawn::after{content:"✦";position:absolute;z-index:2;top:3px;right:5px;color:#fff4a8;font-size:15px;text-shadow:0 0 8px #f4b52d;animation:objectSpark .72s ease-out both}
+@keyframes objectDrop{0%{opacity:0;transform:translateY(-44px) rotate(24deg) scale(.45)}58%{opacity:1;transform:translateY(4px) rotate(-7deg) scale(1.13)}78%{transform:translateY(-3px) rotate(3deg) scale(.96)}100%{opacity:1;transform:translateY(-1px) rotate(0) scale(1)}}
+@keyframes objectImpact{0%{opacity:0;transform:scale(.3)}55%{opacity:.9;transform:scale(1.2)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes objectSpark{0%{opacity:0;transform:scale(.2) rotate(-30deg)}45%{opacity:1;transform:scale(1.4) rotate(15deg)}100%{opacity:0;transform:scale(.8) rotate(50deg)}}
+@media(max-width:780px){
+ #screen-workshop.active{gap:5px;padding:5px 5px 10px}
+ #screen-workshop .screen-heading{width:100%;min-height:46px;padding:5px 9px}
+ #screen-workshop .screen-heading h1{font-size:17px}
+ #screen-workshop .screen-heading small{font-size:9px}
+ #screen-workshop .generator-bar{width:100%;gap:4px}
+ #screen-workshop .generator{padding:4px 5px;grid-template-columns:27px minmax(0,1fr);column-gap:3px;border-width:2px;border-radius:11px}
+ #screen-workshop .generator span{width:25px;height:25px;font-size:17px}
+ #screen-workshop .generator span img{width:100%;height:100%;object-fit:contain}
+ #screen-workshop .generator b{font-size:10px}
+ #screen-workshop .generator small{font-size:9px}
+ .workshop-orders{width:100%;padding:6px;border-width:2px}
+ .workshop-orders-head b{font-size:13px}
+ .workshop-orders-list{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:3px}
+ .workshop-order-card{flex:0 0 min(78vw,245px);min-height:83px;scroll-snap-align:start}
+ .workshop-order-head b{font-size:11px}
+ .workshop-order-ingredients{gap:5px}
+ .workshop-order-foot>small{font-size:9px}
+ .workshop-deliver{font-size:10px}
+ #screen-workshop .workshop-help{width:100%;font-size:10px;padding:5px 7px}
+ #screen-workshop .boost-bar{width:100%;padding:4px 8px}
+ #screen-workshop .merge-board-frame{width:min(calc(100vw - 14px),calc(100dvh - 390px),540px);padding:5px}
+ #screen-workshop .board{gap:2px;padding:3px}
+ #screen-workshop .cell{border-radius:4px}
+ #screen-workshop .cell .level-tag{font-size:8px;right:2px;bottom:1px}
+ #screen-workshop .workshop-bottom{width:100%}
+}
+@media(max-height:700px){
+ #screen-workshop.active{gap:4px;padding-top:4px}
+ #screen-workshop .screen-heading{min-height:40px;padding:4px 9px}
+ #screen-workshop .heading-emblem{width:30px;height:30px;font-size:19px}
+ #screen-workshop .workshop-orders{padding:5px 7px}
+ #screen-workshop .workshop-order-card{min-height:72px;padding:5px}
+ #screen-workshop .workshop-help{font-size:9px;padding:4px}
+ #screen-workshop .merge-board-frame{width:min(480px,calc(100vw - 14px),calc(100dvh - 360px))}
+}
+@media(prefers-reduced-motion:reduce){.cell.item-spawn::before,.cell.item-spawn::after,.cell.item-spawn .resource-object{animation:none!important}}
