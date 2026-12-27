@@ -222,7 +222,7 @@ function renderVillageStory(){
  const tabs=$('districtTabs');tabs.replaceChildren();
  for(let i=1;i<=5;i++){const btn=document.createElement('button');btn.className='district-tab'+(district===i?' active':'');btn.textContent=stages[i-1][0];btn.onclick=()=>{district=i;renderVillageStory();};tabs.append(btn);}
  const map=$('villageView');map.dataset.stage=district;map.replaceChildren();
- const positions=[{x:25,y:27,w:23},{x:73,y:27,w:23},{x:25,y:75,w:19},{x:73,y:75,w:21}];
+ const positions=[{x:20,y:39,w:20},{x:62,y:39,w:20},{x:20,y:82,w:17},{x:62,y:82,w:18}];
  for(const [i,b] of BUILDINGS.filter(x=>x.stage===district).entries()){
   const built=state.restored.includes(b.id),available=buildingUnlocked(b),el=document.createElement('button');
   el.type='button';el.className='village-building village-object '+(built?'built':available?'available':'locked')+' object-'+b.id;
